@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete do Xandy · Nazare, Belo Horizonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --escuro: #1A110C; --escuro-2: #241811; --creme: #F3EDE4; --creme-2: #E9E0D2;
+    --vinho: #6B2A22; --ouro: #C9A57A; --tinta: #2A1E18; --linha: rgba(107,42,34,.35);
+    --serif: 'Instrument Serif', Georgia, serif; --sans: Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--creme); color: var(--tinta); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  .previa { background: #000; color: #bbb; font-size: 12px; text-align: center; padding: 7px 12px; }
+
+  /* tipografia */
+  .olho { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro); }
+  .olho.onda::after { content: ""; display: block; width: 58px; height: 6px; margin-top: 7px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='%23C9A57A' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x; }
+  .claro .olho { color: var(--vinho); }
+  .claro .olho.onda::after { filter: hue-rotate(-20deg) saturate(2) brightness(.6); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: .98; letter-spacing: -.01em; }
+  h1 { font-size: clamp(52px, 8.5vw, 104px); }
+  h2 { font-size: clamp(40px, 5.5vw, 64px); }
+  em { font-style: italic; color: var(--ouro); }
+  .claro em { color: var(--vinho); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px;
+    padding: 13px 24px; font-size: 14.5px; font-weight: 500; transition: transform .15s, background .15s; cursor: pointer; border: 0; font-family: var(--sans); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn::after { content: "→"; }
+  .btn-branco { background: #FFFDF8; color: var(--tinta); }
+  .btn-contorno { border: 1px solid rgba(255,255,255,.55); color: #fff; }
+  .btn-vinho { background: var(--vinho); color: #fff; }
+  .btn-areia { background: #EAD9C2; color: var(--tinta); }
+
+  /* foto ainda nao existe: bloco marcado para trocar */
+  .foto { position: relative; overflow: hidden; border-radius: 4px;
+    background: radial-gradient(120% 90% at 30% 20%, #5A3A26 0%, #2C1C13 55%, #170F0A 100%); }
+  .foto::before { content: ""; position: absolute; inset: 0; opacity: .5;
+    background: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.025) 18px 19px); }
+  .foto span { position: absolute; left: 14px; bottom: 12px; font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; color: rgba(243,237,228,.55); display: flex; gap: 7px; align-items: center; }
+  .foto span::before { content: ""; width: 14px; height: 11px; border: 1.3px solid currentColor; border-radius: 2px; }
+
+  /* topo + hero */
+  .hero { position: relative; background: var(--escuro); color: #fff; overflow: hidden; }
+  .hero .fundo { position: absolute; inset: 0; border-radius: 0;
+    background: radial-gradient(60% 70% at 78% 62%, #6A4128 0%, rgba(42,27,18,.6) 45%, transparent 75%),
+                radial-gradient(40% 40% at 88% 18%, rgba(201,165,122,.25), transparent 70%), var(--escuro); }
+  .hero .fundo span { left: auto; right: 28px; bottom: 22px; }
+  nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; }
+  .logo { font-family: var(--serif); font-size: 30px; line-height: 1; }
+  .logo small { display: block; font-family: var(--sans); font-size: 9.5px; letter-spacing: .32em; text-transform: uppercase; margin-top: 4px; opacity: .8; }
+  .menu { display: flex; gap: 28px; font-size: 14px; }
+  .menu a { opacity: .85; } .menu a:hover { opacity: 1; }
+  .hero .conteudo { position: relative; padding: 80px 0 64px; max-width: 600px; }
+  .hero h1 { margin: 18px 0 22px; }
+  .hero p { font-size: 16px; max-width: 46ch; opacity: .88; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .lema { margin-top: 56px; font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; opacity: .7; }
+
+  /* faixa de icones */
+  .icones { padding: 64px 0; }
+  .icones .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+  .icones svg { width: 92px; height: 92px; stroke: var(--vinho); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 14px; }
+  .icones b { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1; color: var(--vinho); text-transform: uppercase; }
+  .icones small { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #7A5A4E; }
+
+  /* destaque da cozinha */
+  .destaque { background: var(--escuro); color: #fff; }
+  .destaque .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; padding-top: 0; padding-bottom: 0; }
+  .destaque .foto { height: 480px; border-radius: 0; margin-left: -28px; }
+  .destaque h2 { margin: 16px 0 16px; }
+  .destaque p { opacity: .85; max-width: 40ch; }
+  .destaque .lema { margin-top: 40px; }
+
+  /* cardapio */
+  .claro { background: var(--creme); }
+  .bloco { padding: 96px 0; }
+  .cardapio .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; }
+  .cardapio h2 { margin: 14px 0 16px; }
+  .cardapio .esq p { font-size: 15px; max-width: 40ch; margin-bottom: 24px; }
+  .cardapio .esq .foto { height: 260px; margin-top: 30px; }
+  .cardapio .lema { margin-top: 34px; color: var(--vinho); opacity: .85; }
+  .grupo { margin-bottom: 34px; }
+  .grupo h3 { font-size: 30px; color: var(--vinho); text-transform: uppercase; padding-bottom: 8px; border-bottom: 1.5px solid var(--vinho); }
+  .item { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--linha); }
+  .item b { font-size: 14.5px; font-weight: 600; }
+  .item span { display: block; font-size: 13.5px; opacity: .75; }
+  .item i { font-style: normal; font-weight: 600; color: var(--vinho); white-space: nowrap; }
+  .aviso { font-size: 12px; opacity: .6; font-style: italic; }
+
+  /* historia */
+  .historia { background: var(--escuro-2); color: #fff; }
+  .historia .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .historia .texto { padding: 96px 0; }
+  .historia h2 { margin: 16px 0 20px; }
+  .historia p { opacity: .85; font-size: 15px; max-width: 44ch; margin-bottom: 12px; }
+  .historia .foto { height: 100%; min-height: 460px; border-radius: 0; margin-right: -28px; }
+
+  /* galeria */
+  .galeria h2 { margin: 14px 0 28px; }
+  .grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .grade .foto { height: 230px; grid-column: span 2; }
+  .grade .foto.larga { grid-column: span 3; }
+
+  /* nota */
+  .nota { position: relative; background: var(--escuro); color: #fff; text-align: center; padding: 110px 0; }
+  .nota .estrelas { color: var(--ouro); letter-spacing: 6px; font-size: 14px; }
+  .nota .grande { font-family: var(--serif); font-size: clamp(64px, 10vw, 120px); line-height: 1; margin: 14px 0 6px; }
+  .nota p { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 3vw, 32px); opacity: .9; }
+  .nota small { display: block; margin-top: 16px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; }
+
+  /* pedido */
+  .pedido .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .pedido h2 { margin-bottom: 10px; }
+  .pedido .esq p { font-size: 14.5px; margin-bottom: 22px; }
+  .pedido .esq .foto { height: 270px; }
+  form label { display: block; font-size: 13px; font-weight: 500; margin: 0 0 7px; }
+  form input, form textarea { width: 100%; padding: 11px 13px; margin-bottom: 18px; border: 1px solid #D8CCBB;
+    background: #FFFCF7; border-radius: 3px; font: inherit; font-size: 14.5px; color: var(--tinta); }
+  form textarea { min-height: 120px; resize: vertical; }
+  form small { display: block; margin-top: 12px; font-size: 12px; opacity: .65; }
+
+  /* visite */
+  .visite { background: #2B211B; color: #fff; padding: 88px 0; }
+  .visite .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .visite iframe { width: 100%; height: 360px; border: 0; border-radius: 4px; filter: saturate(.85); }
+  .visite h2 { margin: 16px 0 16px; }
+  .visite p { opacity: .85; margin-bottom: 22px; }
+  .horario { margin-top: 30px; }
+  .horario h3 { font-size: 26px; text-transform: uppercase; margin-bottom: 8px; }
+  .horario div { display: flex; gap: 28px; font-size: 14px; opacity: .8; }
+
+  footer { background: var(--escuro); color: rgba(255,255,255,.6); font-size: 12.5px; text-align: center; padding: 30px 20px 96px; }
+
+  .zap { position: fixed; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; background: #25D366;
+    display: grid; place-items: center; box-shadow: 0 8px 22px rgba(0,0,0,.3); z-index: 9; }
+  .zap svg { width: 30px; height: 30px; fill: #fff; }
+
+  @media (max-width: 860px) {
+    .menu { display: none; }
+    nav .btn { padding: 10px 16px; font-size: 13px; }
+    .hero .conteudo { padding: 40px 0 48px; }
+    .acoes .btn { flex: 1 1 100%; }
+    .icones .wrap { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+    .destaque .wrap, .cardapio .wrap, .historia .wrap, .pedido .wrap, .visite .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .destaque .foto { height: 300px; margin: 0 -28px; }
+    .destaque .texto { padding-bottom: 64px; }
+    .historia .texto { padding: 72px 0 0; }
+    .historia .foto { min-height: 320px; margin: 0 -28px; }
+    .grade { grid-template-columns: 1fr 1fr; }
+    .grade .foto, .grade .foto.larga { grid-column: span 1; height: 170px; }
+    .grade .foto.larga:last-child { grid-column: span 2; }
+    .bloco { padding: 72px 0; }
+  }
+.foto.cheia::before{display:none}.foto.cheia span{display:none}.foto.fundo img{filter:brightness(.72)}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}</style>
+</head>
+<body>
+
+<div class="previa">Prévia de site feita como proposta · não é o site oficial de Lanchonete do Xandy · fotos e cardápio entram com o material de vocês</div>
+
+<header class="hero">
+  <div class="foto fundo cheia"><img src="assets/mesa.webp" alt="Lanche da casa na mesa"><span>Foto principal · prato da casa</span></div>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">Xandy<small>Lanchonete</small></a>
+      <div class="menu"><a href="#cardapio">Cardápio</a><a href="#historia">Nossa história</a><a href="#fotos">Fotos</a><a href="#visite">Visite</a></div>
+      <a class="btn btn-branco" href="https://wa.me/5531998507163" target="_blank" rel="noopener">Pedir agora</a>
+    </nav>
+    <div class="conteudo">
+      <div class="olho">Lanchonete · Nazare, Belo Horizonte</div>
+      <h1>O lanche<br>do bairro,<br><em>do jeito certo.</em></h1>
+      <p>147 avaliações no Google. Agora com cardápio, fotos e pedido direto pelo WhatsApp.</p>
+      <div class="acoes">
+        <a class="btn btn-branco" href="https://wa.me/5531998507163" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        <a class="btn btn-contorno" href="#cardapio">Ver o cardápio</a>
+      </div>
+      <div class="lema">Café · Lanche · Conversa · Todo dia</div>
+    </div>
+  </div>
+</header>
+
+<section class="icones claro">
+  <div class="wrap"><div><svg viewBox="0 0 100 100"><path d="M22 40h46v22a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14z"/><path d="M68 46h5a9 9 0 0 1 0 18h-5"/><path d="M35 30c0-5 6-5 6-10M49 30c0-5 6-5 6-10"/></svg><b>Café</b><small>Pra começar bem o dia</small></div>
+      <div><svg viewBox="0 0 100 100"><path d="M24 42a26 15 0 0 1 52 0z"/><path d="M20 56h60"/><path d="M26 68c5 4 11-3 17 0s11-3 17 0 9 3 14-1"/><path d="M26 78h48"/></svg><b>Lanche</b><small>Na chapa, bem caprichado</small></div>
+      <div><svg viewBox="0 0 100 100"><path d="M20 26h42v28H36l-11 11V26z"/><path d="M64 38h16v24H68l-8 8V38z"/></svg><b>Conversa</b><small>Mesa boa e papo bom</small></div>
+      <div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="15"/><path d="M50 20v9M50 71v9M20 50h9M71 50h9M29 29l6 6M65 65l6 6M71 29l-6 6M35 65l-6 6"/></svg><b>Todo dia</b><small>No coração do Nazare</small></div></div>
+</section>
+
+<section class="destaque">
+  <div class="wrap">
+    <div class="foto cheia"><img src="assets/hero.webp" alt="Lanches saindo na bandeja"><span>Foto · preparo na cozinha</span></div>
+    <div class="texto">
+      <div class="olho onda">Da nossa cozinha</div>
+      <h2>Na chapa, <em>do jeito que o bairro gosta.</em></h2>
+      <p>Lanches, porções e sucos feitos na hora, com aquele capricho de lanchonete de bairro. Comida simples e bem feita, pra matar a fome e esticar a conversa.</p>
+      <div class="acoes"><a class="btn btn-branco" href="#cardapio">Ver o cardápio</a></div>
+      <div class="lema">Café · Lanche · Conversa · Todo dia</div>
+    </div>
+  </div>
+</section>
+
+<section class="cardapio claro bloco" id="cardapio">
+  <div class="wrap">
+    <div class="esq">
+      <div class="olho onda">Escolha da casa</div>
+      <h2>O sabor do <em>Xandy.</em></h2>
+      <p>Os clássicos que não podem faltar numa lanchonete: lanches na chapa, porções pra dividir e sucos naturais. Este é um cardápio de exemplo: os itens do dia e os preços são confirmados com a casa pelo WhatsApp.</p>
+      <a class="btn btn-vinho" href="https://wa.me/5531998507163" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+      <div class="foto cheia"><img src="assets/comida-2.jpg" alt="Lanche com batata palha"><span>Foto · prato mais pedido</span></div>
+    </div>
+    <div class="dir">
+      <div class="grupo">
+        <h3>Lanches</h3>
+        <div class="item"><div><b>X-Tudo</b><span>Pão, hambúrguer, queijo, presunto, ovo, bacon, alface e tomate</span></div></div>
+        <div class="item"><div><b>X-Bacon</b><span>Pão, hambúrguer, queijo e bacon crocante</span></div></div>
+        <div class="item"><div><b>X-Salada</b><span>Pão, hambúrguer, queijo, alface, tomate e milho</span></div></div>
+        <div class="item"><div><b>Misto quente</b><span>Pão de forma com presunto e queijo, prensado na chapa</span></div></div>
+        <div class="item"><div><b>Cachorro-quente</b><span>Salsicha, molho, milho, ervilha e batata palha</span></div></div>
+      </div>
+      <div class="grupo">
+        <h3>Porções</h3>
+        <div class="item"><div><b>Batata frita</b><span>Crocante por fora e macia por dentro</span></div></div>
+        <div class="item"><div><b>Batata com queijo e bacon</b><span>A clássica pra dividir com a turma</span></div></div>
+        <div class="item"><div><b>Mandioca frita</b><span>Douradinha, com sal grosso</span></div></div>
+        <div class="item"><div><b>Frango a passarinho</b><span>Temperado e frito na hora</span></div></div>
+        <div class="item"><div><b>Torresmo</b><span>Crocante, do jeito que mineiro gosta</span></div></div>
+      </div>
+      <div class="grupo">
+        <h3>Sucos e bebidas</h3>
+        <div class="item"><div><b>Suco de laranja</b><span>Natural, espremido na hora</span></div></div>
+        <div class="item"><div><b>Suco de maracujá</b><span>Natural e bem gelado</span></div></div>
+        <div class="item"><div><b>Vitamina de banana</b><span>Com leite e aveia</span></div></div>
+        <div class="item"><div><b>Refrigerante</b><span>Lata ou garrafa, sempre gelado</span></div></div>
+        <div class="item"><div><b>Cafezinho</b><span>Pra acompanhar o lanche</span></div></div>
+      </div>
+      <p class="aviso">Cardápio de exemplo. Na versão final, entram os pratos e preços reais da casa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="historia" id="historia">
+  <div class="wrap">
+    <div class="texto">
+      <div class="olho onda">Nossa história</div>
+      <h2>Um lugar de <em>Nazare.</em></h2>
+      <p>Aqui entra a história do Xandy: quem começou, desde quando a casa está no bairro e o que faz o cliente voltar.</p>
+      <p>Hoje, quem procura vocês no Google já encontra a nota 4,6 e as 147 avaliações de quem já passou por aqui.</p>
+    </div>
+    <div class="foto cheia"><img src="assets/comida-1.jpg" alt="Producao de lanches da casa"><span>Foto · dono ou equipe</span></div>
+  </div>
+</section>
+
+<section class="galeria claro bloco" id="fotos">
+  <div class="wrap">
+    <div class="olho onda">No Xandy</div>
+    <h2>Em volta da <em>mesa.</em></h2>
+    <div class="grade">
+      <div class="foto cheia"><img src="assets/comida-3.jpg" alt="Mesa da lanchonete"><span>Salão</span></div>
+      <div class="foto cheia"><img src="assets/hero.webp" alt="Lanches da casa"><span>Prato</span></div>
+      <div class="foto cheia"><img src="assets/bebida.jpg" alt="Bebida gelada na mesa"><span>Bebida</span></div>
+      <div class="foto larga cheia"><img src="assets/fachada.webp" alt="Fachada ilustrativa da lanchonete"><span>Fachada</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="nota">
+  <div class="wrap">
+    <div class="estrelas">★★★★★</div>
+    <div class="grande">4,6</div>
+    <p>é a nota de quem já lanchou aqui.</p>
+    <small>Nota no Google · 147 avaliações</small>
+  </div>
+</section>
+
+<section class="pedido claro bloco">
+  <div class="wrap">
+    <div class="esq">
+      <h2>Comida boa é <em>melhor dividida.</em></h2>
+      <p>Faça o pedido aqui e ele chega pronto no nosso WhatsApp.</p>
+      <div class="foto cheia"><img src="assets/comida-3.jpg" alt="Mesa posta com molhos da casa"><span>Foto · mesa posta</span></div>
+    </div>
+    <form id="form-pedido">
+      <label for="f-nome">Seu nome</label><input id="f-nome" required>
+      <label for="f-end">Endereço de entrega (ou "vou buscar")</label><input id="f-end">
+      <label for="f-pedido">O que você quer pedir</label><textarea id="f-pedido" required></textarea>
+      <button class="btn btn-vinho" type="submit">Enviar pelo WhatsApp</button>
+      <small>Abre o WhatsApp com a mensagem pronta. Nada é enviado sem você confirmar.</small>
+    </form>
+  </div>
+</section>
+
+<section class="visite" id="visite">
+  <div class="wrap">
+    <iframe loading="lazy" title="Mapa de Lanchonete do Xandy" src="https://maps.google.com/maps?q=R.%20Marco%20Aur%C3%A9lio%2C%2051%20-%20Nazare%2C%20Belo%20Horizonte%20-%20MG%2C%2031990-240%2C%20Brasil&z=16&output=embed"></iframe>
+    <div>
+      <div class="olho onda">Visite o Xandy</div>
+      <h2>Estamos em <em>Nazare.</em></h2>
+      <p>R. Marco Aurélio, 51 - Nazare, Belo Horizonte - MG, 31990-240, Brasil</p>
+      <a class="btn btn-areia" href="https://www.google.com/maps/search/?api=1&query=Lanchonete%20do%20Xandy" target="_blank" rel="noopener">Como chegar</a>
+      <div class="horario">
+        <h3>Horário</h3>
+        <div><span>A confirmar com a casa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Lanchonete do Xandy · R. Marco Aurélio, 51 - Nazare, Belo Horizonte - MG, 31990-240, Brasil · +55 31 99850-7163</footer>
+
+<a class="zap" href="https://wa.me/5531998507163" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.028 6.988 2.898a9.825 9.825 0 013.893 6.994c-.003 5.45-4.437 9.884-9.889 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script>
+  document.getElementById('form-pedido').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = 'Olá! Meu nome é ' + document.getElementById('f-nome').value +
+      '.\nPedido: ' + document.getElementById('f-pedido').value +
+      '\nEndereço: ' + (document.getElementById('f-end').value || 'vou buscar');
+    window.open('https://wa.me/5531998507163?text=' + encodeURIComponent(t), '_blank');
+  });
+</script>
+</body>
+</html>
